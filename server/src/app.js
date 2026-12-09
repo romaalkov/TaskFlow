@@ -3,6 +3,8 @@ import express from "express";
 import cors from "cors";
 import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { pool } from "./db/pool.js";
 import tasksRoutes from "./tasksRoutes.js";
 import authRoutes from "./authRoutes.js";
@@ -54,8 +56,14 @@ app.use("/api/tasks", requireAuth);
 app.use("/api/stats", requireAuth);
 app.use("/api", tasksRoutes({ protectedTasks: true }));
 app.use("/api", notFound);
+if (process.env.NODE_ENV === "production") {
+  const dist = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../../client/dist",
+  );
+  app.use(express.static(dist));
+  app.get("*", (req, res) => res.sendFile(path.join(dist, "index.html")));
+}
 app.use(notFound);
 app.use(errorHandler);
-app.listen(Number(process.env.PORT || 3000), () =>
-  console.log("TaskFlow API: http://localhost:" + (process.env.PORT || 3000)),
-);
+export default app;

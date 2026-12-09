@@ -34,3 +34,7 @@ GET {{base}}/tasks/99999999-9999-4999-8999-999999999999
 
 ###
 DELETE {{base}}/tasks/{{created.response.body.$.id}}
+
+
+###
+GET {{base}}/stats

@@ -8,7 +8,9 @@
     "start": "node src/app.js"
   },
   "dependencies": {
-    "express": "^4.22.3"
+    "express": "^4.22.3",
+    "pg": "^8.23.1",
+    "dotenv": "^18.0.10"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

@@ -1,6 +1,6 @@
-# TaskFlow — практическая работа 4
+# TaskFlow — практическая работа 5
 
-Хранение в PostgreSQL. SQL, pg, dotenv, таблица tasks.
+Интеграция клиента и сервера. fetch, CORS, React Router.
 
 ## Запуск
 Установите Node.js LTS (22 или 24), Git и VS Code. Откройте папку taskflow.
@@ -27,8 +27,6 @@ npm install
 npm run dev
 ```
 Откройте http://localhost:5173. Остановить сервер разработки: Ctrl+C.
-
-На этапах 3–4 React ещё использует localStorage, API проверяется отдельно.
 
 ## Git
 Проект не включает node_modules, dist и секретный .env. Из корня taskflow: git status, git add ., git commit.

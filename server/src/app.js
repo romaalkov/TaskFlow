@@ -1,8 +1,10 @@
 import "dotenv/config";
 import express from "express";
+import cors from "cors";
 import { pool } from "./db/pool.js";
 import tasksRoutes from "./tasksRoutes.js";
 const app = express();
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json());
 app.get("/api/health", async (req, res, next) => {
   try {

@@ -1,6 +1,6 @@
-# TaskFlow — практическая работа 1
+# TaskFlow — практическая работа 2
 
-Первый интерфейс TaskFlow. React, JSX, компоненты, CSS.
+Интерактивный интерфейс. useState, useEffect, формы, localStorage.
 
 ## Запуск
 Установите Node.js LTS (22 или 24), Git и VS Code. Откройте папку taskflow.

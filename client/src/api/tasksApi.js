@@ -4,6 +4,7 @@ const BASE =
 export async function request(path, options = {}) {
   const res = await fetch(BASE + path, {
     ...options,
+    credentials: "include",
     headers: { "Content-Type": "application/json", ...options.headers },
   });
   if (res.status === 204) return null;

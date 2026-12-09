@@ -2,6 +2,15 @@
 GET {{base}}/health
 
 ###
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{"name":"Студент","email":"student@example.test","password":"DemoPass123!"}
+
+###
+GET {{base}}/auth/me
+
+###
 GET {{base}}/tasks
 
 ###
@@ -38,3 +47,12 @@ DELETE {{base}}/tasks/{{created.response.body.$.id}}
 
 ###
 GET {{base}}/stats
+
+###
+POST {{base}}/auth/logout
+
+###
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"student@example.test","password":"DemoPass123!"}

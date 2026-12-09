@@ -1,0 +1,36 @@
+@base = http://localhost:3000/api
+GET {{base}}/health
+
+###
+GET {{base}}/tasks
+
+###
+# @name created
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"title":"Проверить API","project":"Учёба","description":"Тест REST","dueDate":"2026-12-20","priority":"Высокий"}
+
+###
+GET {{base}}/tasks/{{created.response.body.$.id}}
+
+###
+PATCH {{base}}/tasks/{{created.response.body.$.id}}
+Content-Type: application/json
+
+{"status":"Готово","description":"Проверка выполнена"}
+
+###
+GET {{base}}/tasks?project=Учёба
+
+###
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"title":"Неверная дата","project":"Учёба","dueDate":"20.12.2026"}
+
+###
+GET {{base}}/tasks/99999999-9999-4999-8999-999999999999
+
+###
+DELETE {{base}}/tasks/{{created.response.body.$.id}}
